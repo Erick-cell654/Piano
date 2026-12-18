@@ -1,0 +1,148 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenedor {
+    text-align: center;
+    width: 95%;
+}
+
+h1 {
+    color: #5900f7;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.piano {
+    display: flex;
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    height: 250px;
+    margin: auto;
+    background: #222;
+    padding: 5px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tecla {
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.blanca {
+    background: white;
+    flex: 1;
+    height: 100%;
+    border: 1px solid #aaa;
+    border-radius: 0 0 5px 5px;
+    z-index: 1;
+}
+
+.negra {
+    position: absolute;
+    top: 5px;
+    background: #222;
+    width: 3.1%;
+    height: 60%;
+    z-index: 2;
+    border-radius: 0 0 4px 4px;
+    transform: translateX(-50%);
+}
+
+.blanca:active {
+    background: #318AE9;
+}
+
+.negra:active {
+    background: #5900F7;
+}
+
+@media (max-width: 600px) {
+    .piano {
+        height: 180px;
+    }
+}
+
+.tecla {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 10px;
+}
+
+.tecla::after {
+    content: attr(data-note);
+    font-size: 13px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.blanca::after {
+    color: #555;
+}
+
+.negra {
+    position: absolute;
+}
+
+.negra::after {
+    color: #eee;
+    font-size: 10px;
+}
+ 
+.blanca:active,
+.blanca.activa {
+    background: #318AE9;
+}
+
+.negra:active,
+.negra.activa {
+    background: #5900F7;
+}
+
+.tecla {
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.tecla::before {
+    content: attr(data-key);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 2px 5px;
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.blanca::before {
+    background: #eee;
+    color: #5900f7;
+}
+
+.negra::before {
+    background: #444;
+    color: #fff;
+    font-size: 9px;
+    padding: 1px 3px;
+}
